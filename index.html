@@ -838,6 +838,8 @@ html .eznav{margin-bottom:10px}html .eznav button{min-height:46px}
 /* 手機橫放：標題縮小 */
 @media(max-height:480px) and (orientation:landscape){html .mast .sub,html .mast .stats,html .mast .eyebrow{display:none}html .mast{padding:8px 16px}html .tabs{position:static}}
 @media(max-width:420px){html .srcsel>span{display:none}}
+/* 默寫筆記本：四行平均分，編號不會掉到方格外 */
+html .nbrows{grid-template-rows:repeat(4,minmax(0,1fr))}html .nbrow{min-height:0}html .nbrow textarea{min-height:0;margin:0}
 /* ---------- 頁首圖：平板、桌機放右邊；手機放上面 ---------- */
 .topbox{border-radius:22px;overflow:hidden;box-shadow:var(--shadow);background:linear-gradient(135deg,var(--hero-a),var(--hero-b));display:flex;flex-direction:row-reverse;align-items:stretch}
 .topart{display:block;flex:none;width:46%;height:auto;aspect-ratio:16/9;object-fit:cover;align-self:stretch}
@@ -1442,7 +1444,7 @@ html .topbox .mast .tools{margin-left:0;justify-content:flex-start;width:100%}
   </section>
   </main>
 
-  <p class="foot">團練內容：2021 雙母語獅吱團練《言所遇言》（帶團｜大蒨老師）。SoR專利注音積木拆法與語調記號，僅供教學參考，請老師再自行校對。<br>版本 2026-12-19 蕭博士真人 第 7 版</p>
+  <p class="foot">團練內容：2021 雙母語獅吱團練《言所遇言》（帶團｜大蒨老師）。SoR專利注音積木拆法與語調記號，僅供教學參考，請老師再自行校對。<br>版本 2026-12-19 蕭博士真人 第 8 版</p>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
 </div>
