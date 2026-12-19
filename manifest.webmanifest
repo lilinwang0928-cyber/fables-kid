@@ -1,0 +1,35 @@
+{
+ "id": "./",
+ "name": "言所遇言 兒童版",
+ "short_name": "言所遇言兒童版",
+ "description": "十四則遇言：聽、哼、唸、錄，收集動物卡",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#51e6c7",
+ "theme_color": "#1f5f63",
+ "lang": "zh-Hant",
+ "categories": [
+  "education",
+  "kids"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
