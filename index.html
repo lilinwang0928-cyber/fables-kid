@@ -1432,7 +1432,7 @@ html .eznav{margin-bottom:10px}html .eznav button{min-height:46px}
   </section>
   </main>
 
-  <p class="foot">團練內容：2021 雙母語獅吱團練《言所遇言》（帶團｜大蒨老師）。SoR專利注音積木拆法與語調記號，僅供教學參考，請老師再自行校對。<br>版本 2026-12-19 蕭博士真人 第 5 版</p>
+  <p class="foot">團練內容：2021 雙母語獅吱團練《言所遇言》（帶團｜大蒨老師）。SoR專利注音積木拆法與語調記號，僅供教學參考，請老師再自行校對。<br>版本 2026-12-19 蕭博士真人 第 6 版</p>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
 </div>
@@ -3430,7 +3430,7 @@ function ezMove(k){ezStop();EZ.li=Math.max(0,Math.min(13,EZ.li+k));ezPaint()}
 function ezTurn(){return h('div',{class:'ezrow',style:'margin-top:10px'},ezBtn('◀ 上一句','gh',function(){ezMove(-1)},EZ.li===0),ezBtn('下一句 ▶','gh',function(){ezMove(1)},EZ.li===13))}
 function ezHum(kids){
   var n=cur,li=EZ.li,tune=ezWords(n,li,true);
-  kids.push(h('h2',{class:'ezh',text:'再哼一哼'}),h('p',{class:'ezp',text:'不用唸字，用「ㄣ」哼出來。看到紅球就是重音：像四聲「ˋ」一樣，聲音用力往下。'}),
+  kids.push(h('h2',{class:'ezh',text:'再哼一哼'}),h('p',{class:'ezp',text:'不用唸字，用「登」四聲重音哼出來。看到紅球就是重音：像四聲「ˋ」一樣，聲音用力往下。'}),
     h('div',{class:'ezone'},h('div',{class:'cnt',text:'第 '+(li+1)+' 句，共 14 句'}),tune),
     h('div',{class:'ezleg'},h('span',null,h('i'),'輕輕的'),h('span',null,h('i',{class:'a'}),'清楚'),h('span',null,h('i',{class:'b'}),'重音：四聲，往下')),
     h('div',{class:'ezrow'},ezBtn('🎵 聽它哼','',function(){
