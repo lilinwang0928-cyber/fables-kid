@@ -840,6 +840,20 @@ html .eznav{margin-bottom:10px}html .eznav button{min-height:46px}
 @media(max-width:420px){html .srcsel>span{display:none}}
 /* 默寫筆記本：四行平均分，編號不會掉到方格外 */
 html .nbrows{grid-template-rows:repeat(4,minmax(0,1fr))}html .nbrow{min-height:0}html .nbrow textarea{min-height:0;margin:0}
+/* Zoom out 總整理 */
+.zotop{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:12px}
+.zot{appearance:none;font:inherit;text-align:left;color:var(--ink);border:2px solid transparent;border-radius:14px;background:var(--rose-soft);padding:10px 12px;cursor:pointer;display:grid;gap:2px}
+.zot b{font-size:28px;line-height:1.1;color:var(--crimson)}.zot span{font-size:15px;font-weight:700}.zot small{font-size:13px;color:var(--muted)}
+.zot[aria-pressed="true"]{border-color:var(--btn);box-shadow:0 3px 0 var(--btn)}
+.zobox{margin-top:14px;border:1px solid var(--line);border-radius:18px;padding:14px;background:var(--card)}
+.zoq{font-size:19px;font-weight:700;margin:0 0 8px}.zobox .acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.zogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:10px;margin-top:12px}
+.zoc{appearance:none;font:inherit;color:var(--ink);text-align:center;border:2px dashed var(--line);border-radius:16px;background:var(--s1);padding:10px 8px;cursor:pointer;display:grid;gap:3px;justify-items:center;align-content:start;min-height:142px}
+.zoc .zn{font-size:13px;color:var(--muted)}.zoc .zw{font-family:var(--font-en);font-size:26px;line-height:1.25}.zoc:not(.on) .zw{color:var(--crimson)}
+.zoc .zz{font-size:16px;font-weight:700}.zoc .zl{font-family:var(--font-en);font-size:16px;line-height:1.4;color:var(--muted)}.zoc .zl i{font-style:normal;letter-spacing:-.1em;white-space:nowrap;display:inline-block}
+.zoc.on{background:var(--leaf-soft);border:2px solid var(--leaf)}.zoc.on .zw{color:var(--leaf)}.zoc mark{background:var(--gold-soft);color:var(--ink);border-radius:4px;padding:0 3px;font-weight:700}
+@media(max-width:900px){.zotop{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){.zotop{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.zot{grid-template-columns:auto 1fr;align-items:center;column-gap:10px}.zot b{grid-row:1/3;min-width:34px}.zogrid{grid-template-columns:1fr 1fr;gap:8px}.zobox{padding:12px 10px}.zoc .zl{font-size:15px}.zoc .zw{font-size:23px}}
 /* ---------- 頁首圖：平板、桌機放右邊；手機放上面 ---------- */
 .topbox{border-radius:22px;overflow:hidden;box-shadow:var(--shadow);background:linear-gradient(135deg,var(--hero-a),var(--hero-b));display:flex;flex-direction:row-reverse;align-items:stretch}
 .topart{display:block;flex:none;width:46%;height:auto;aspect-ratio:16/9;object-fit:cover;align-self:stretch}
@@ -1065,14 +1079,10 @@ html .topbox .mast .tools{margin-left:0;justify-content:flex-start;width:100%}
     <div class="mdone" id="m-done" hidden></div>
 
     <h3 class="mt2">大蒨老師的 Zoom out 總整理</h3>
-    <p class="lead">把 14 首放在一起看，全套遇言總共有：</p>
-    <div class="zoom">
-      <div><b>14</b><span>隻動物</span></div><div><b>14</b><span>個東西</span></div>
-      <div><b>14</b><span>種形容詞</span></div><div><b>7</b><span>種否定用法</span></div>
-      <div><b>20</b><span>個動詞</span></div><div><b>3</b><span>種動詞時態</span></div>
-      <div><b>4</b><span>種介系詞</span></div>
-    </div>
-    <p class="note">到「遇言工作坊」勾選「否定字」，可以把它標出來，自己數數看。</p>
+    <p class="lead">把 14 首放在一起看，全套遇言總共有這些。選一個，先自己想，再看解答。</p>
+    <div class="zotop" id="zo-top"></div>
+    <div class="zobox" id="zo-box" aria-live="polite"></div>
+    <p class="note">到「遇言工作坊」勾選「否定字」，可以在課文裡把否定字標出來。</p>
   </section>
 
   <!-- TONE -->
@@ -1444,7 +1454,7 @@ html .topbox .mast .tools{margin-left:0;justify-content:flex-start;width:100%}
   </section>
   </main>
 
-  <p class="foot">團練內容：2021 雙母語獅吱團練《言所遇言》（帶團｜大蒨老師）。SoR專利注音積木拆法與語調記號，僅供教學參考，請老師再自行校對。<br>版本 2026-12-19 蕭博士真人 第 8 版</p>
+  <p class="foot">團練內容：2021 雙母語獅吱團練《言所遇言》（帶團｜大蒨老師）。SoR專利注音積木拆法與語調記號，僅供教學參考，請老師再自行校對。<br>版本 2026-12-19 蕭博士真人 第 9 版</p>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
 </div>
@@ -3517,6 +3527,37 @@ function ezMode(on,boot){
 }
 $('#ez-on').addEventListener('click',function(){if(!ezOn()){var t=$('#tour');if(t)tourEnd();ezMode(true)}});
 $('#ez-off').addEventListener('click',function(){if(ezOn())ezMode(false)});
+/* ---------- Zoom out 總整理：先蓋住，再看解答。每一項都指到原文的某一首某一行 ---------- */
+var ZO=[
+ {k:'動物',u:'隻',q:'14 首裡有哪 14 隻動物？',note:'第三首是 cub 遇見 cub，所以動物和東西各算一次 cub。',it:[['mouse','老鼠',1,1],['cow','乳牛',2,1],['cub','幼獸',3,1],['hare','野兔',4,1],['dragon','龍',5,1],['snake','蛇',6,1],['pony','小馬',7,1],['lamb','小羊',8,1],['monkey','猴子',9,1],['chicken','雞',10,1],['dog','狗',11,1],['pig','豬',12,1],['eagle','老鷹',13,1],['bear','熊',14,1]]},
+ {k:'東西',u:'個',q:'牠們各遇見了什麼？',note:'第三首遇見的是另一隻 cub。',it:[['cheese','起司',1,2],['broom','掃把',2,2],['cub','另一隻幼獸',3,2],['hat','帽子',4,2],['cloud','雲',5,2],['flute','笛子',6,2],['corn','玉米',7,2],['lamp','燈',8,2],['banana','香蕉',9,2],['stick','棍子',10,2],['leash','牽繩',11,2],['truffle','松露',12,2],['letter','信',13,2],['island','島',14,2]]},
+ {k:'形容詞',u:'種',q:'was 後面，用了哪些字說「怎麼樣」？',note:'這裡把 was 後面說明狀態的字都算進來，所以 out、smelling、flying 也在裡面。',it:[['hungry','肚子餓',1,5],['sleepless','睡不著',5,5],['sleepy','想睡覺',5,7],['bored','無聊',6,5],['weak','沒力氣',7,5],['lost','迷路了',8,5],['out','燈熄了',8,7],['pretty','漂亮',10,5],['dirty','髒髒的',10,7],['stray','流浪的',11,5],['smelling','正在聞',12,5],['flying','正在飛',13,5],['careful','小心',14,5],['grateful','感謝',14,7]]},
+ {k:'否定用法',u:'種',q:'「沒有、不」有幾種說法？',note:'few 是「很少、幾乎沒有」，也帶有否定的意思。',it:[['Nothing','沒有東西',1,6],['Nowhere','沒有地方',1,8],['Not','不',2,8],['No','沒有（後面接東西）',3,6],['No one','沒有人',4,8],['None','一個也沒有',2,12],['Few','很少、幾乎沒有',14,6]]},
+ {k:'動詞',u:'個',q:'牠們做了哪些動作？翻開會看到原形。',note:'這裡列的是 20 個動作。課文裡另外還有 be（was、were）、need、say、read，smell 和 fly 已經算在形容詞那一組。',it:[['ate','吃',1,12,'eat'],['go','去',1,8],['saw','看見',1,9,'see'],['hugged','抱',3,12,'hug'],['hid','藏',4,12,'hide'],['helped','幫忙',5,12,'help'],['played','吹奏、玩',6,12,'play'],['saved','拯救',7,12,'save'],['guided','帶路',8,12,'guide'],['trip','絆倒',9,8],['touched','碰',9,12,'touch'],['tempting','引誘',9,14,'tempt'],['clean','打掃、弄乾淨',10,6],['completed','讓…變完整',10,12,'complete'],['stay','停留',11,6],['held','握住',11,12,'hold'],['find','找到',12,6],['Trying','試著',12,8,'try'],['carried','帶著、載',13,12,'carry'],['loved','愛',14,12,'love']]},
+ {k:'動詞時態',u:'種',q:'同一個動詞 guide，在第八首變了幾種樣子？',note:'第 6 行 to 後面用原形，第 12 行用過去式，第 14 行用 -ing。',it:[['guide','原形',8,6],['guided','過去式（-ed）',8,12],['guiding','-ing 形式',8,14]]},
+ {k:'介系詞',u:'種',q:'最後一行 Happily ＿＿ each other，換過哪些字？',note:'從第五首開始，這個位置換成動詞 -ing。',it:[['in','在…裡面',1,14],['with','和…一起',2,14],['on','在…上面',3,14],['inside','在…的內部',4,14]]}
+];
+var ZOs={c:0,open:{}};
+function zoRender(focus){
+  var top=$('#zo-top'),box=$('#zo-box');if(!top)return;
+  top.replaceChildren.apply(top,ZO.map(function(g,i){var n=Object.keys(ZOs.open[i]||{}).length;
+    return h('button',{type:'button',class:'zot','aria-pressed':String(i===ZOs.c),onclick:function(){ZOs.c=i;zoRender()}},h('b',{text:String(g.it.length)}),h('span',{text:g.u+g.k}),h('small',{text:n>=g.it.length?'✓ 看完了':n?'已翻 '+n:'點我想想看'}))}));
+  var c=ZOs.c,g=ZO[c],op=ZOs.open[c]||(ZOs.open[c]={}),all=Object.keys(op).length>=g.it.length,grid=h('div',{class:'zogrid'});
+  g.it.forEach(function(x,i){
+    var ln=lines(x[2])[x[3]-1],at=ln.search(new RegExp('\\b'+x[0]+'\\b')),on=!!op[i],pre=ln.slice(0,at),post=ln.slice(at+x[0].length);
+    var b=h('button',{type:'button',class:'zoc'+(on?' on':''),'aria-label':on?'聽這一句：'+ln:'第 '+(i+1)+' 張，提示：'+x[1]+'，按一下看解答',onclick:function(){if(!op[i]){op[i]=1;zoRender(i)}else{stopSay();sayLine(x[2],x[3]-1,ln)}}},
+      h('span',{class:'zn',text:'第'+ZH[x[2]]+'首 · 第 '+x[3]+' 行'}),
+      h('b',{class:'zw',lang:'en',text:on?(x[4]||x[0].toLowerCase()):'？'}),
+      h('span',{class:'zz',text:x[1]}),
+      h('span',{class:'zl',lang:'en'},pre,on?h('mark',{text:x[0]}):h('i',{'aria-label':'空格',text:'＿＿＿'}),post,on?' 🔊':''));
+    grid.append(b)});
+  box.replaceChildren(h('p',{class:'zoq',text:g.q}),
+    h('div',{class:'acts'},h('button',{type:'button',class:'btn sm',id:'zo-all',onclick:function(){if(all)ZOs.open[c]={};else g.it.forEach(function(_,i){op[i]=1});zoRender()},text:all?'🙈 重新蓋住':'👀 全部看解答'}),
+      h('span',{class:'note',style:'margin:0;border:0;padding:0',text:'先想想看，再一張一張翻開。翻開後再按一次，就能聽那一句。'})),grid,
+    all?h('p',{class:'note',text:g.note}):'');
+  if(focus!=null){var f=grid.children[focus];if(f)f.focus({preventScroll:true})}
+}
+zoRender();
 /* ---------- boot ---------- */
 /* 之前選過別種語音的裝置，換上蕭博士音檔後先回到真人一次 */
 if(!S.srcV){S.srcV=1;S.src='real';$('#src-sel').value='real'}
