@@ -837,6 +837,15 @@ html .eznav{margin-bottom:10px}html .eznav button{min-height:46px}
 }
 /* 手機橫放：標題縮小 */
 @media(max-height:480px) and (orientation:landscape){html .mast .sub,html .mast .stats,html .mast .eyebrow{display:none}html .mast{padding:8px 16px}html .tabs{position:static}}
+@media(max-width:420px){html .srcsel>span{display:none}}
+/* ---------- 頁首圖：平板、桌機放右邊；手機放上面 ---------- */
+.topbox{border-radius:22px;overflow:hidden;box-shadow:var(--shadow);background:linear-gradient(135deg,var(--hero-a),var(--hero-b));display:flex;flex-direction:row-reverse;align-items:stretch}
+.topart{display:block;flex:none;width:46%;height:auto;aspect-ratio:16/9;object-fit:cover;align-self:stretch}
+html .topbox .mast,html.easy .topbox .mast{flex:1;min-width:0;box-shadow:none;border-radius:0;background:none;align-content:center}
+html .topbox .mast::after{display:none}
+html .topbox .mast .tools{margin-left:0;justify-content:flex-start;width:100%}
+@media(max-width:700px){.topbox{flex-direction:column;border-radius:18px}.topart{width:100%;aspect-ratio:2/1;object-position:50% 35%}html.easy .topbox .mast{flex:none}html.easy .topbox .mast .tools{width:auto;margin-left:auto}}
+@media(max-height:480px) and (orientation:landscape){.topbox{flex-direction:row-reverse}.topart{width:34%;aspect-ratio:auto;height:130px;object-position:50% 25%}}
 </style>
 </head><body>
 
@@ -846,6 +855,7 @@ html .eznav{margin-bottom:10px}html .eznav button{min-height:46px}
 
 <div class="page">
 <div class="sheet">
+  <div class="topbox"><img class="topart" width="1200" height="675" fetchpriority="high" alt="大小安迪哥背著背包、牽手走在海邊小路上，老鼠和兔子在一旁" src="m/76e5f5c5b12a.jpg">
   <header class="mast">
     <div class="glyph" aria-hidden="true">遇</div>
     <div>
@@ -861,7 +871,7 @@ html .eznav{margin-bottom:10px}html .eznav button{min-height:46px}
       <button class="btn sm ghost" id="ov-btn" type="button" aria-label="打開總覽頁">☰<span class="tl"> 總覽</span></button>
       <button class="btn sm ghost" id="refresh" aria-label="重新整理這一頁">↻<span class="tl"> 重新整理</span></button>
     </div>
-  </header>
+  </header></div>
 
   <div class="ezbar" role="group" aria-label="切換模式">
     <button type="button" id="ez-on" aria-pressed="true">🧸 簡單版</button>
@@ -1432,7 +1442,7 @@ html .eznav{margin-bottom:10px}html .eznav button{min-height:46px}
   </section>
   </main>
 
-  <p class="foot">團練內容：2021 雙母語獅吱團練《言所遇言》（帶團｜大蒨老師）。SoR專利注音積木拆法與語調記號，僅供教學參考，請老師再自行校對。<br>版本 2026-12-19 蕭博士真人 第 6 版</p>
+  <p class="foot">團練內容：2021 雙母語獅吱團練《言所遇言》（帶團｜大蒨老師）。SoR專利注音積木拆法與語調記號，僅供教學參考，請老師再自行校對。<br>版本 2026-12-19 蕭博士真人 第 7 版</p>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
 </div>
