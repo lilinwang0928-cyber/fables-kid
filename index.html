@@ -881,7 +881,7 @@ html .topbox .mast .tools{margin-left:0;justify-content:flex-start;width:100%}
       <div class="stats"><span>14 篇遇言</span><span>196 行詩</span><span>16 週學習旅程</span></div>
     </div>
     <div class="tools">
-      <label class="srcsel"><span>🔊 英文語音</span><select id="src-sel" aria-label="選擇英文語音"><option value="real">真人</option><option value="us">美式英文</option><option value="gb">英式英文</option><option value="kokoro">Kokoro AI 錄音</option></select></label>
+      <label class="srcsel"><span>🔊 英文語音</span><select id="src-sel" aria-label="選擇英文語音"><option value="real">蕭博士</option><option value="us">美式英文</option><option value="gb">英式英文</option><option value="kokoro">Kokoro AI 錄音</option></select></label>
       <button class="btn sm ghost" id="theme-btn" aria-label="切換深色或淺色版面"><span class="theme-ico" aria-hidden="true">🌙</span> <span id="theme-txt">深色版面</span></button>
       <button class="btn sm ghost" id="tour-btn" aria-label="1 分鐘導覽">？<span class="tlk"> 導覽</span></button>
       <button class="btn sm ghost" id="ov-btn" type="button" aria-label="打開總覽頁">☰<span class="tl"> 總覽</span></button>
@@ -1454,7 +1454,7 @@ html .topbox .mast .tools{margin-left:0;justify-content:flex-start;width:100%}
   </section>
   </main>
 
-  <p class="foot">團練內容：2021 雙母語獅吱團練《言所遇言》（帶團｜大蒨老師）。SoR專利注音積木拆法與語調記號，僅供教學參考，請老師再自行校對。<br>版本 2026-12-19 蕭博士真人 第 9 版</p>
+  <p class="foot">團練內容：2021 雙母語獅吱團練《言所遇言》（帶團｜大蒨老師）。SoR專利注音積木拆法與語調記號，僅供教學參考，請老師再自行校對。<br>版本 2026-12-22 第 10 版</p>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
 </div>
@@ -3393,7 +3393,7 @@ function got14(){return Object.keys(S.stamps).length>=14}
 /* 語音和注音積木：語音和完整版共用同一個設定 */
 function ezOpts(){
   var sel=h('select',{'aria-label':'選擇英文語音'});
-  $$('#src-sel option').forEach(function(o){sel.append(h('option',{value:o.value,text:o.value==='real'?'蕭博士真人':o.textContent}))});
+  $$('#src-sel option').forEach(function(o){sel.append(h('option',{value:o.value,text:o.value==='real'?'蕭博士':o.textContent}))});
   sel.value=srcMode();
   sel.addEventListener('change',function(){if(ezBusy()){sel.value=srcMode();return}ezStop();S.src=sel.value;$('#src-sel').value=sel.value;save();ezPaint();toast('英文語音：'+sel.options[sel.selectedIndex].text)});
   return h('div',{class:'ezopt'},h('label',null,sel),
@@ -3508,7 +3508,7 @@ function ezAdult(){
   return h('details',{class:'ezadult'},h('summary',{text:'給老師和家長'}),
     h('p',{text:'簡單版只留聽、哼、唸、錄和動物卡。四步都完成，這一首就會蓋章；進度和完整版共用，切換不會遺失。'}),
     h('p',{text:'聽滿 14 句、哼 4 句、唸 14 句、整首錄 1 次即完成。「哼」和「唸」由孩子自己按完成，系統不評分。紅球是重音，用四聲表示，聲音由高往下。中途離開時，還沒得到 ✓ 的那一步要重新數。'}),
-    h('p',{text:'英文語音和完整版共用同一個設定。「蕭博士真人」是蕭文乾博士的朗讀錄音。美式、英式用的是裝置內建的聲音，裝置沒有英式聲音時會提醒。SoR專利注音積木預設關閉，打開後四個步驟都會顯示。'}),
+    h('p',{text:'英文語音和完整版共用同一個設定。「蕭博士」是蕭文乾博士的朗讀錄音。美式、英式用的是裝置內建的聲音，裝置沒有英式聲音時會提醒。SoR專利注音積木預設關閉，打開後四個步驟都會顯示。'}),
     h('p',{text:'錄音需要允許麥克風，錄音檔只留在這次開啟的頁面裡。下載錄音、備份進度和其他練習都在「完整版」。'}));
 }
 renders.easy=function(){ezPaint()};
